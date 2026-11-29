@@ -25,7 +25,8 @@ $config['home_page_sections'] = array(
 		'seo_title_en' => array('Page title of the English page', 'textarea', 'The English page shows this title in Google; the title above is used by the Arabic page /ar. Leave empty to use the title above on both'),
 		'seo_description_en' => array('Description of the English page', 'textarea', 'English text under the title in Google for the English page. Leave empty to use the description above on both'),
 		'seo_keywords' => array('Keywords', 'textarea'),
-		'ga4_id' => array('Google Analytics 4 ID', 'text', 'The measurement ID from analytics.google.com, like G-XXXXXXXXXX. Leave empty to turn statistics off'),
+		'gtm_id' => array('Google tag ID (Tag Manager)', 'text', 'The container ID from tagmanager.google.com, like GTM-XXXXXXX. Leave empty to use GTM-KD269ZV2, or type off to remove the tag from the site'),
+		'ga4_id' => array('Google Analytics 4 ID', 'text', 'The measurement ID from analytics.google.com, like G-XXXXXXXXXX. Only used when the Google tag above is off (one Google tag per page). Leave empty to turn statistics off'),
 		'google_verification' => array('Google Search Console code', 'text', 'The content of the verification meta tag given by search.google.com/search-console (HTML tag method). Leave empty if the site is verified another way'),
 	),
 	'Google: Arabic text on the page (SEO)' => array(
