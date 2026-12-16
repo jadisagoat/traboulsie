@@ -42,6 +42,7 @@ class Seo extends CI_Controller {
 		$pages = array();
 		foreach ($this->site_content->sectors() as $sector) $pages[] = array($sector['path'], '0.9', '');
 		foreach (array('products', 'services', 'about', 'clients', 'faq', 'contact') as $part) $pages[] = array($part, '0.8', '');
+		$pages[] = array('planner', '0.8', '');
 		$pages[] = array('export', '0.6', '');
 		$pages[] = array('guides', '0.6', '');
 		foreach ($this->site_content->guides() as $slug => $guide) $pages[] = array('guides/'.$slug, '0.7', '');

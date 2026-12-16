@@ -29,6 +29,10 @@ $this->load->view('include/_seo', array('lang_urls' => $lang_urls, 'page_lang' =
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link href="<?=base_url()?>css_site/option5.css?v=<?=@filemtime('css_site/option5.css')?>" rel="stylesheet">
+<?php if(isset($page) && $page === 'planner'){ ?>
+<link href="<?=base_url()?>css_site/planner.css?v=<?=@filemtime('css_site/planner.css')?>" rel="stylesheet">
+<script src="<?=base_url()?>js_site/planner.js?v=<?=@filemtime('js_site/planner.js')?>" defer></script>
+<?php } ?>
 <?php if(!empty($hero_images) && isset($home_page['hero_style']) && $home_page['hero_style'] === 'photos' && (!isset($page) || $page === 'home')){ // the first photo of the banner, when the banner shows photos ?>
 <link rel="preload" as="image" href="<?=base_url().$hero_images[0]['src']?>">
 <?php } ?>

@@ -105,6 +105,7 @@ $icons = array(
                 'records/index/hero_cards'   => array('Banner cards', 'bx-carousel', 'hero_cards'),
                 'records/index/sectors'      => array('Sector pages', 'bx-buildings', 'sectors'),
                 'records/index/guides'       => array('Guides (articles)', 'bx-book-open', 'guides'),
+                'records/index/planner'      => array('Project planner', 'bx-list-check', 'planner'),
                 'page_texts'                 => array('Texts of the pages', 'bx-text', 'page_texts'),
                 'records/index/translations' => array('Arabic translations', 'bx-globe', 'translations'),
             ); ?>

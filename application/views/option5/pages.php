@@ -52,6 +52,7 @@ if($page === 'sector'){
 		<p class="lead" data-reveal="up" style="--d:200ms"><?=o5_e($t['lead'])?></p>
 		<div class="g-actions" data-reveal="up" style="--d:280ms">
 			<a href="#contact" class="btn-solid btn-glow" data-magnetic><span><?=o5_te('Request a quote')?></span><svg class="ic"><use href="#i-arrow"/></svg></a>
+			<a href="<?php $pl_type = preg_replace('/-equipment$/', '', $sector['path']); echo o5_e(o5_url('planner').(in_array($pl_type, $planner_types) ? '?type='.$pl_type : '')); ?>" class="btn-link btn-link-light"><svg class="ic"><use href="#i-grid"/></svg><?=o5_e($pt['sec_planner_name_'.$L])?></a>
 			<?php if($contact['whatsapp']){ ?><a href="<?=o5_e($wa_link($actions_message))?>" target="_blank" rel="noopener" class="btn-link btn-link-light"><svg class="ic"><use href="#i-whatsapp"/></svg><?=o5_te('WhatsApp')?></a><?php } ?>
 			<?php if($call_num){ ?><a href="<?=o5_e($call_href)?>" class="btn-link btn-link-light"><svg class="ic"><use href="#i-phone"/></svg><span class="tel"><?=o5_e($call_num)?></span></a><?php } ?>
 		</div>

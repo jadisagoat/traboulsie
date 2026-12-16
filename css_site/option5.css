@@ -1816,3 +1816,5 @@ html[dir=rtl] .slider.is-designed.has-stage .slider-shade{background:linear-grad
 .slider.has-stage .hero-art svg{display:none}
 /* a face is not shown ten times larger behind the text: the portrait only gives its colours to the background */
 .stage-ambient span.is-portrait{filter:blur(38px) saturate(1.35) brightness(.9)}
+/* banner buttons on phones: "Plan your project" and the quote link side by side, the products button under them */
+@media (max-width:640px){.slider .hero-actions{margin-top:22px}.slider .hero-actions .btn-more{order:3}}

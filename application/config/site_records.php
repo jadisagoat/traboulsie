@@ -77,6 +77,21 @@ $config['site_records'] = array(
 		),
 	),
 
+	'planner' => array(
+		'table' => 'site_planner',
+		'title' => 'Project planner',
+		'one' => 'group of equipment',
+		'help' => 'The page yoursite/planner: the visitor picks a type of project and a size, and gets a starting list of equipment to send by WhatsApp. Each line here is one group of that list (Cold storage, Cooking line …). Drag the rows to change the order.',
+		'list' => array('name_en', 'sector'),
+		'required' => array('sector', 'name_en', 'items'),
+		'fields' => array(
+			'sector' => array('Type of project', 'text', 'The address of its sector page: restaurant, broasted-chicken, hotel, supermarket, butchery, bakery, coffee-shop, hospital-kitchen'),
+			'name_en' => array('Name of the group (English)', 'text', 'Example: Cooking line'),
+			'name_ar' => array('Name of the group (Arabic)', 'ar'),
+			'items' => array('Equipment', 'textarea', 'One per line: name of the product | quantity for a small project | medium | large. Example: Gas Fryer | 1 | 2 | 2 . With 0 the item is shown but not chosen. Write the number of the product (Electronic Scale 260) to show the photo of that model. A name that is not in Products is not shown'),
+		),
+	),
+
 	'hero_cards' => array(
 		'table' => 'site_hero_cards',
 		'title' => 'Banner cards',

@@ -68,6 +68,14 @@ $by_type=array();
 foreach($data['products'] as $product){
 	if(preg_match('/'.$sector['products'].'/i',$product['title'])) $by_type[$product['type']][]=$product;
 }
+// the types in the order of the words typed for the sector: what matters most for it comes first
+$words=explode('|',$sector['products']);
+$rank=array();
+foreach(array_keys($by_type) as $n=>$type){
+	$rank[$type]=count($words)*1000+$n;
+	foreach($words as $w=>$word){ if(preg_match('/'.$word.'/i',$type)){ $rank[$type]=$w*1000+$n; break; } }
+}
+uksort($by_type,function($a,$b) use ($rank){ return $rank[$a]-$rank[$b]; });
 $picked=array();
 for($i=0;$i<2;$i++){
 	foreach($by_type as $items){ if(isset($items[$i]) && count($picked)<16) $picked[]=$items[$i]; }
@@ -151,7 +159,8 @@ $fits=array();
 foreach($this->_sectors() as $sector){ if(preg_match('/'.$sector['products'].'/i',$product['title'])) $fits[]=$sector; }
 $big=is_file('uploads/products/600x455/'.$product['image']) ? 'uploads/products/600x455/' : 'uploads/products/290x220/';
 $url=o5_url('product/'.$slug);
-$description=trim($text.' '.($lang=='ar' ? 'توريد وتركيب وصيانة من مؤسسة طرابلسي في كل لبنان.' : 'Supplied, installed and serviced by Traboulsi Est. all over Lebanon.'));
+// the name first: models of the same type share their text, Google wants a different description on each page
+$description=$name.': '.trim($text.' '.($lang=='ar' ? 'توريد وتركيب وصيانة من مؤسسة طرابلسي في كل لبنان.' : 'Supplied, installed and serviced by Traboulsi Est. all over Lebanon.'));
 // no price is published (sold on quotation), so the product is described without an offer
 $schema=array(
 	array('@type'=>'Product','@id'=>$url.'#product','name'=>$name,'url'=>$url,'image'=>base_url().$big.$product['image'],'description'=>$description,'category'=>$cat,
@@ -168,6 +177,55 @@ $data['page_products']=array_slice(array_merge($same,$others),0,8);
 $data['product_sectors']=$fits;
 $data['page_image']=base_url().$big.$product['image'];
 $this->_subpage($data,$lang,'product','product/'.$slug,$name.' | '.$cat.' | '.($lang=='ar' ? 'مؤسسة طرابلسي - لبنان' : 'Traboulsi Est. Lebanon'),$description,$schema);
+}
+
+// yoursite/planner: a type of project and a size give a starting list of equipment (control panel > Pages & texts > Project planner)
+public function planner($lang='en')
+{
+$lang=$this->_lang($lang);
+$data=$this->_page_data();
+$sectors=$this->_sectors();
+// the products of the catalogue by type: "Showcase Fridge" => its models
+$types=array();
+$models=array();
+foreach($data['products'] as $product){
+	$types[strtolower($product['type'])][]=$product;
+	$models[strtolower(o5_name($product['title']))]=$product;
+}
+$planner=array();
+foreach($this->site_content->planner() as $slug=>$groups){
+	if(!isset($sectors[$slug])) continue;
+	$seen=array();
+	foreach($groups as $group){
+		$items=array();
+		foreach($group['items'] as $item){
+			// a type that is no longer in the catalogue, or written twice for the same project, is left out
+			// "Electronic Scale 260" shows that model, "Electronic Scale" the first one
+			$model=isset($models[strtolower($item[0])]) ? $models[strtolower($item[0])] : NULL;
+			$key=$model ? strtolower($model['type']) : strtolower($item[0]);
+			if(!isset($types[$key]) || isset($seen[$key])) continue;
+			$seen[$key]=1;
+			$first=$model ? $model : $types[$key][0];
+			$items[]=array(
+				'id'=>$first['id_products'],
+				'name'=>trim(preg_replace('/\s\d{1,4}\s*$/u','',o5_pname(o5_name($first['title'])))),
+				'src'=>'uploads/products/290x220/'.$first['image'],
+				// one model: its page; several: their category
+				'url'=>count($types[$key])>1 ? o5_url('products/'.$first['cat_slug']) : o5_url('product/'.$first['slug']),
+				'models'=>count($types[$key]),
+				'q'=>$item[1],
+			);
+		}
+		$group['items']=$items;
+		if(count($items)) $planner[$slug][]=$group;
+	}
+}
+if(!count($planner)) return $this->_missing();
+$pt=$this->site_content->page_texts();
+$t=array('name'=>$pt['sec_planner_name_'.$lang],'h1'=>$pt['sec_planner_h1_'.$lang],'lead'=>$pt['sec_planner_lead_'.$lang]);
+$data['planner']=$planner;
+$data['planner_page']=$t;
+$this->_subpage($data,$lang,'planner','planner',$pt['sec_planner_title_'.$lang],$t['lead'],array($this->_crumbs(array($t['name']=>o5_url('planner')))));
 }
 
 // yoursite/export: delivery in Lebanon and outside it
@@ -294,6 +352,7 @@ function _render($data,$page_url,$lang='en')
 $data['page_url']=$page_url;
 $data['lang']=$lang;
 $data['sectors']=$this->_sectors();
+$data['planner_types']=array_keys($this->site_content->planner()); // the sectors that have an equipment list
 $data['site_dict']=$this->site_content->dictionary();
 $data['pt']=$this->site_content->page_texts();
 $data['hero_cards']=$this->site_content->rows('hero_cards'); // NULL when the table is not there: the built-in cards

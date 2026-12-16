@@ -123,6 +123,11 @@ class Site_content extends CI_Model {
 			elseif (is_file('images/hero-reels/team.jpg')) $rows[] = array('type' => 'portrait', 'file' => 'images/hero-reels/team.jpg', 'poster' => '', 'label_en' => 'Our team', 'label_ar' => 'فريقنا', 'link' => 'about');
 			if (is_file('images/hero-reels/grills.mp4')) $rows[] = $reel('grills', 'Grills & hoods', 'الشوايات والهود');
 			if (is_file('images/hero-reels/finishing.mp4')) $rows[] = $reel('finishing', 'Finishing', 'التشطيب');
+		} elseif ($type == 'planner') {
+			$this->config->load('planner', TRUE);
+			foreach ((array)$this->config->item('planner', 'planner') as $slug => $groups) {
+				foreach ($groups as $g) $rows[] = array('sector' => $slug, 'name_en' => $g[0], 'name_ar' => $g[1], 'items' => implode("\n", $g[2]));
+			}
 		} elseif ($type == 'translations') {
 			$this->config->load('site_lang', TRUE);
 			foreach ((array)$this->config->item('site_lang_ar', 'site_lang') as $en => $ar) $rows[] = array('en' => $en, 'ar' => $ar);
@@ -183,7 +188,7 @@ class Site_content extends CI_Model {
 		$this->config->load('sectors', TRUE);
 		$sections = array();
 		$langs = array('en' => 'English', 'ar' => 'Arabic');
-		$names = array('products' => 'Products', 'services' => 'Services', 'about' => 'About', 'clients' => 'Our clients', 'projects' => 'Projects', 'faq' => 'FAQ', 'contact' => 'Contact');
+		$names = array('products' => 'Products', 'services' => 'Services', 'about' => 'About', 'clients' => 'Our clients', 'projects' => 'Projects', 'faq' => 'FAQ', 'contact' => 'Contact', 'planner' => 'Project planner');
 		$pages = (array)$this->config->item('section_defaults', 'page_texts');
 		foreach ($names as $key => $name) {
 			$fields = array();
@@ -361,6 +366,32 @@ class Site_content extends CI_Model {
 			$guides[$slug] = $guide;
 		}
 		return $guides;
+	}
+
+	// the project planner: address of a sector page => its groups of equipment, each item as array(type of product, array(small, medium, large))
+	function planner()
+	{
+		$rows = $this->rows('planner');
+		if ($rows === NULL) {
+			$this->config->load('planner', TRUE);
+			$rows = array();
+			foreach ((array)$this->config->item('planner', 'planner') as $slug => $groups) {
+				foreach ($groups as $g) $rows[] = array('sector' => $slug, 'name_en' => $g[0], 'name_ar' => $g[1], 'items' => implode("\n", $g[2]));
+			}
+		}
+		$planner = array();
+		foreach ($rows as $row) {
+			$items = array();
+			foreach ($this->lines($row['items']) as $line) {
+				$parts = array_map('trim', explode('|', $line));
+				if ($parts[0] === '') continue;
+				$q = array();
+				for ($i = 1; $i <= 3; $i++) $q[] = isset($parts[$i]) ? max(0, min(99, (int)$parts[$i])) : 0;
+				$items[] = array(preg_replace('/\s+/u', ' ', $parts[0]), $q);
+			}
+			$planner[o5_slug($row['sector'])][] = array('en' => $this->pick($row, 'name', 'en'), 'ar' => $this->pick($row, 'name', 'ar'), 'items' => $items);
+		}
+		return $planner;
 	}
 
 	// English text => Arabic text: the built-in dictionary with the lines of the control panel on top of it

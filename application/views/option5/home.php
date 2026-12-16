@@ -23,7 +23,7 @@ $base = base_url();
 $url_en = $base;
 $url_ar = $base.'ar';
 // the photo and video pages are shown by this same view (their content is views/option5/gallery.php): $page = home | photos | videos
-$page = isset($page) && in_array($page, array('photos', 'videos', 'sector', 'category', 'product', 'export', 'guides', 'guide', 'section')) ? $page : 'home';
+$page = isset($page) && in_array($page, array('photos', 'videos', 'sector', 'category', 'product', 'export', 'guides', 'guide', 'planner', 'section')) ? $page : 'home';
 // a page that shows one part of the home page (yoursite/about, yoursite/faq ...): $only = products | services | about | clients | projects | faq | contact
 $only = $page === 'section' && isset($section) ? $section : '';
 $is_gallery = in_array($page, array('photos', 'videos'));
@@ -273,6 +273,7 @@ if(!count($faq)) unset($nav['faq']);
 						<div class="drop">
 							<ul>
 								<li><a href="<?=o5_e($nav_url['services'])?>"><?=o5_te('All services')?></a></li>
+								<li><a href="<?=o5_e(o5_url('planner'))?>"><?=o5_e($pt['sec_planner_name_'.$o5_lang])?></a></li>
 								<?php foreach($sectors as $s){ ?>
 								<li><a href="<?=o5_e(o5_url($s['path']))?>"><?=o5_e($s[$o5_lang]['name'])?></a></li>
 								<?php } ?>
@@ -302,7 +303,7 @@ if(!count($faq)) unset($nav['faq']);
 </header>
 
 <main id="main">
-<?php if($is_gallery){ include APPPATH.'views/option5/gallery.php'; }elseif($page !== 'home' && $page !== 'section'){ include APPPATH.'views/option5/pages.php'; }else{ ?>
+<?php if($is_gallery){ include APPPATH.'views/option5/gallery.php'; }elseif($page === 'planner'){ include APPPATH.'views/option5/planner.php'; }elseif($page !== 'home' && $page !== 'section'){ include APPPATH.'views/option5/pages.php'; }else{ ?>
 <?php if($only !== ''){ // a page of its own for one part of the home page: its title first ?>
 <section id="top" class="g-hero is-dark">
 	<div class="glow glow-a" aria-hidden="true"></div>
@@ -416,6 +417,7 @@ $stage_first = (int)floor(count($hero_stage) / 2); ?>
 		<?php if($is_ar && trim($hp['hero_text_ar']) !== ''){ ?><p class="hero-text"><?=o5_e($hp['hero_text_ar'])?></p><?php } ?>
 		<?php if(!$is_ar && trim((string)@$hp['hero_line_en']) !== ''){ ?><p class="hero-text"><?=o5_e($hp['hero_line_en'])?></p><?php } ?>
 		<div class="hero-actions">
+			<a href="<?=o5_e(o5_url('planner'))?>" class="btn-solid btn-glow" data-magnetic><span><?=o5_e($pt['sec_planner_name_'.$o5_lang])?></span><svg class="ic"><use href="#i-arrow"/></svg></a>
 			<?=o5_tag('<a href="'.$a.'#products" class="btn-more btn-white" data-magnetic><span>', $hp['hero_button_1'], '</span><svg class="ic"><use href="#i-plus"/></svg></a>')?>
 			<?=o5_tag('<a href="'.$a.'#contact" class="btn-link btn-link-light">', $hp['hero_button_2'], '<svg class="ic"><use href="#i-arrow"/></svg></a>')?>
 		</div>
@@ -487,6 +489,27 @@ $stage_first = (int)floor(count($hero_stage) / 2); ?>
 				<svg class="cat-icon"><use href="#i-<?=o5_icon($category['title'], $cat_icons, 'layers')?>"/></svg>
 				<h2><?=o5_e($cat_names[$id])?></h2>
 				<span><?=$count ? $count.' '.o5_t('products') : o5_t('Made to order')?></span>
+			</a>
+			<?php } ?>
+		</div>
+	</div>
+</section>
+<?php } ?>
+
+<?php if($only === '' && count($sectors)){ ?>
+<!-- ============ Project planner: pick a type of project, its equipment list opens ============ -->
+<section class="sp-sec is-mist" aria-label="<?=o5_e($pt['sec_planner_name_'.$o5_lang])?>">
+	<div class="container">
+		<div class="section-head" data-reveal="up">
+			<h2 class="h2"><?=o5_e($pt['sec_planner_h1_'.$o5_lang])?></h2>
+			<p class="lead"><?=o5_e($pt['sec_planner_lead_'.$o5_lang])?></p>
+		</div>
+		<div class="sec-grid">
+			<?php $i = 0; foreach($sectors as $slug => $s){ if(!in_array($slug, $planner_types)) continue; ?>
+			<a class="sec-card" href="<?=o5_e(o5_url('planner').'?type='.$slug)?>" data-reveal="up" style="--d:<?=($i++ % 4) * 80?>ms">
+				<svg class="ic"><use href="#i-<?=o5_e($s['icon'])?>"/></svg>
+				<b><?=o5_e($s[$o5_lang]['name'])?></b>
+				<i aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></i>
 			</a>
 			<?php } ?>
 		</div>
@@ -981,6 +1004,7 @@ $stage_first = (int)floor(count($hero_stage) / 2); ?>
 			<ul>
 				<li><a href="<?=o5_e($nav_url['about'])?>"><?=o5_te('About us')?></a></li>
 				<?php if(isset($nav['services'])){ ?><li><a href="<?=o5_e($nav_url['services'])?>"><?=o5_te('Services')?></a></li><?php } ?>
+				<li><a href="<?=o5_e(o5_url('planner'))?>"><?=o5_e($pt['sec_planner_name_'.$o5_lang])?></a></li>
 				<li><a href="<?=o5_e($nav_url['clients'])?>"><?=o5_te('Our clients')?></a></li>
 				<?php if(count($showroom)){ ?><?php } ?>
 				<li><a href="<?=o5_e($photos_url)?>"><?=o5_te('Photos')?></a></li>

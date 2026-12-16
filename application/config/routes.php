@@ -60,6 +60,8 @@ $route['products/([a-z0-9-]+)'] = "home/category/$1";
 $route['ar/products/([a-z0-9-]+)'] = "home/category/$1/ar";
 $route['product/([a-z0-9-]+)'] = "home/product/$1";
 $route['ar/product/([a-z0-9-]+)'] = "home/product/$1/ar";
+$route['planner'] = "home/planner"; // "Plan your project": a starting list of equipment
+$route['ar/planner'] = "home/planner/ar";
 $route['export'] = "home/export";
 $route['ar/export'] = "home/export/ar";
 // one page per entry of the menu: a part of the home page shown on its own

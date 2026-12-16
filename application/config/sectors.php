@@ -69,6 +69,61 @@ $config['sector_pages'] = array(
 		),
 	),
 
+	'broasted-chicken' => array(
+		'project' => '',
+		'clients' => 'broasted|broast',
+		'icon' => 'flame',
+		'products' => 'broasted|gas fryer|rotisserie|hot food|griddle|contact grill|upright fridge|counter fridge|cold room|hood|work table|sink|potato peeler|ice maker|drink dispenser',
+		'en' => array(
+			'name' => 'Broasted chicken restaurants',
+			'title' => 'Broasted Chicken Restaurant Equipment in Lebanon | Traboulsi Est.',
+			'description' => 'Equipment for broasted and fried chicken restaurants in Lebanon: pressure fryers, gas fryers, hot food showcases, fridges, hoods and stainless-steel work, supplied, installed and serviced by Traboulsi Est.',
+			'h1' => 'Broasted chicken restaurant equipment',
+			'lead' => 'Pressure fryers, fries, hot display, refrigeration and exhaust: the whole line of a broasted chicken restaurant from one supplier.',
+			'text' => array(
+				'A broasted chicken restaurant depends on its frying line. The pressure fryer cooks the chicken under a closed lid, the open fryer next to it takes care of the fries, and the hot showcase keeps the orders ready at the counter. The number of fryers is decided by your busiest hour, not by the size of the shop.',
+				'Around the fryers comes everything that makes the work flow: fridges for the marinated chicken, stainless-steel tables and sinks for the preparation, and an exhaust hood over the frying line. The stainless-steel work and the refrigeration are built in our factory in Deir El Zahrani to the sizes of your shop, and our team installs the equipment and maintains it.',
+			),
+			'supply' => array(
+				'Pressure fryers for broasted chicken',
+				'Gas fryers for fries and side orders',
+				'Hot food showcases for the counter',
+				'Gas chicken rotisseries, griddles and contact grills to widen the menu',
+				'Upright fridges, counter fridges and cold rooms for the chicken',
+				'Exhaust hoods, work tables and sinks in stainless steel, made to measure',
+			),
+			'faq' => array(
+				array('What is the difference between a pressure fryer and a normal fryer?', 'A pressure fryer cooks the chicken under a closed lid, which is how broasted chicken is made. An open fryer is used for fries and side orders. Most broasted restaurants need both.'),
+				array('What do I need to open a broasted chicken restaurant?', 'As a start: a pressure fryer, a gas fryer for the fries, a fridge for the chicken, a hot food showcase, a work table, a sink and an exhaust hood. Prepare your list on the page "Plan your project" and send it to us for a quote.'),
+				array('Do you install and maintain the fryers?', 'Yes. Our technicians install the equipment we supply, maintain it and provide the spare parts.'),
+			),
+		),
+		'ar' => array(
+			'name' => 'مطاعم البروستد',
+			'title' => 'تجهيز مطاعم البروستد في لبنان | قلايات بروستد بالضغط - مؤسسة طرابلسي',
+			'description' => 'تجهيز مطاعم البروستد والدجاج المقلي في لبنان: قلايات بروستد بالضغط، قلايات غاز، واجهات طعام ساخن، برادات، شفاطات وستانلس ستيل، توريد وتركيب وصيانة من مؤسسة طرابلسي.',
+			'h1' => 'تجهيزات مطاعم البروستد',
+			'lead' => 'قلايات الضغط، البطاطا، العرض الساخن، التبريد والشفط: خط مطعم البروستد كاملاً من مورّد واحد.',
+			'text' => array(
+				'مطعم البروستد يقوم على خط القلي. قلاية الضغط تطهو الدجاج تحت غطاء محكم، والقلاية المفتوحة إلى جانبها للبطاطا، والواجهة الساخنة تُبقي الطلبات جاهزة على الكاونتر. عدد القلايات تحدّده ساعة الذروة عندك لا مساحة المحل.',
+				'وحول القلايات يأتي كل ما يجعل العمل سلساً: برادات للدجاج المتبّل، طاولات ومغاسل ستانلس ستيل للتحضير، وشفاط فوق خط القلي. أعمال الستانلس ستيل والتبريد تُصنّع في مصنعنا في دير الزهراني بمقاسات محلّك، وفريقنا يركّب المعدات ويتولى صيانتها.',
+			),
+			'supply' => array(
+				'قلايات ضغط للدجاج البروستد',
+				'قلايات غاز للبطاطا والأصناف الجانبية',
+				'واجهات عرض طعام ساخن للكاونتر',
+				'شوايات دجاج على الغاز وصاجات وشوايات ضغط لتوسيع قائمة الطعام',
+				'برادات عمودية وبرادات طاولة وغرف تبريد للدجاج',
+				'شفاطات وطاولات عمل ومغاسل ستانلس ستيل حسب المقاس',
+			),
+			'faq' => array(
+				array('ما الفرق بين قلاية الضغط والقلاية العادية؟', 'قلاية الضغط تطهو الدجاج تحت غطاء محكم، وهي طريقة تحضير البروستد. أما القلاية المفتوحة فتُستعمل للبطاطا والأصناف الجانبية. معظم مطاعم البروستد تحتاج الاثنتين.'),
+				array('ماذا أحتاج لأفتح مطعم بروستد؟', 'كبداية: قلاية ضغط، قلاية غاز للبطاطا، برّاد للدجاج، واجهة طعام ساخن، طاولة عمل، مغسلة وشفاط. حضّر لائحتك في صفحة «جهّز مشروعك» وأرسلها لنا للحصول على عرض سعر.'),
+				array('هل تركّبون القلايات وتصونونها؟', 'نعم. فنّيونا يركّبون المعدات التي نورّدها ويصونونها ويؤمّنون قطع الغيار.'),
+			),
+		),
+	),
+
 	'hotel' => array(
 		'project' => 'hotels',
 		'clients' => 'hotel|resort|rest house',
@@ -100,9 +155,9 @@ $config['sector_pages'] = array(
 		),
 		'ar' => array(
 			'name' => 'الفنادق',
-			'title' => 'تجهيز فنادق ومنتجعات في لبنان | معدات مطابخ الفنادق - مؤسسة طرابلسي',
+			'title' => 'تجهيزات المطابخ الفندقية في لبنان | تجهيز فنادق ومنتجعات - مؤسسة طرابلسي',
 			'description' => 'تجهيز مطابخ الفنادق والمنتجعات في لبنان: المطبخ الرئيسي، البوفيه، البار، غرف التبريد وأعمال الستانلس ستيل، توريد وتركيب وصيانة من مؤسسة طرابلسي.',
-			'h1' => 'تجهيز مطابخ الفنادق والمنتجعات',
+			'h1' => 'تجهيزات المطابخ الفندقية والمنتجعات',
 			'lead' => 'المطبخ الرئيسي، بوفيه الفطور، البار وخدمة الحفلات: مورّد واحد للمعدات والستانلس ستيل والصيانة.',
 			'text' => array(
 				'مطبخ الفندق يعمل من الفطور الباكر حتى خدمة الغرف ليلاً، لذلك يجب أن تتحمّل معداته ساعات العمل الطويلة والكميات الكبيرة. نجهّز الفنادق والمنتجعات والاستراحات بمطابخ متكاملة: خطوط طبخ، أفران حرارية، غرف تبريد، أقسام غسيل الصحون ومعدات البوفيه والبار التي يراها النزلاء.',
@@ -155,9 +210,9 @@ $config['sector_pages'] = array(
 		),
 		'ar' => array(
 			'name' => 'السوبرماركت',
-			'title' => 'تجهيز سوبرماركت وميني ماركت في لبنان | مؤسسة طرابلسي',
+			'title' => 'تجهيزات السوبرماركت والميني ماركت في لبنان | مؤسسة طرابلسي',
 			'description' => 'تجهيز سوبرماركت وميني ماركت في لبنان: برادات عرض، برادات مفتوحة، غرف تبريد، رفوف، عربات تسوّق وموازين، تصنيع وتوريد وتركيب من مؤسسة طرابلسي.',
-			'h1' => 'تجهيز السوبرماركت والميني ماركت',
+			'h1' => 'تجهيزات السوبرماركت والميني ماركت',
 			'lead' => 'برادات عرض تبيع، غرف تبريد تحفظ البضاعة ورفوف تناسب مساحة محلّك، من مصنّع واحد.',
 			'text' => array(
 				'في السوبرماركت، التبريد هو المخزن وواجهة البيع معاً. نصنّع برادات العرض والبرادات المفتوحة وبرادات اللحوم والأجبان وغرف التبريد، ونحدّد مقاساتها بحسب طول ممرّاتك وكونتواراتك.',
@@ -395,6 +450,65 @@ $config['sector_pages'] = array(
 				array('هل جهّزتم مستشفيات من قبل؟', 'نعم. من عملائنا مستشفيات حكومية وخاصة في عدة مناطق لبنانية؛ تجد اللائحة في هذه الصفحة.'),
 				array('هل تصنّعون برادات الموتى؟', 'نعم. نصنّع برادات الموتى لجثة واحدة أو جثتين من الستانلس ستيل.'),
 				array('هل تعملون وفق دفتر شروط مناقصة؟', 'نعم. أرسل لنا جدول الكميات أو المواصفات ونحضّر عرضنا على أساسها.'),
+			),
+		),
+	),
+
+	'stainless-steel-kitchen' => array(
+		'project' => '',
+		'clients' => 'stainless',
+		'icon' => 'layers',
+		'products' => 'kitchen set|work table|exhaust hood|stainless steel sink|cupboard|stainless steel shelving|service trolley|gastronorm|stainless steel bbq',
+		'en' => array(
+			'name' => 'Stainless-steel kitchens',
+			'title' => 'Stainless Steel Kitchen Manufacturer in Lebanon: Tables, Sinks, Hoods | Traboulsi Est.',
+			'description' => 'Stainless-steel restaurant kitchens manufactured in Lebanon since 1982: work tables, sinks, exhaust hoods, cupboards and shelving made to measure in our factory, installed and maintained by Traboulsi Est.',
+			'h1' => 'Stainless-steel restaurant kitchens, made in our factory',
+			'lead' => 'Work tables, sinks, hoods, cupboards and shelving cut, bent and welded in Deir El Zahrani to the measurements of your kitchen, then installed by our team.',
+			'text' => array(
+				'Ready-made tables leave gaps, and gaps in a professional kitchen are lost space and hard to clean. We manufacture the stainless steel of the kitchen to the plan: the length of the wall, the place of the column, the position of the drain and the height the team works at.',
+				'The work goes through five stages in our own factory: laser cutting from the drawing, bending, assembly, hoods, then finishing. You can watch them in our videos. Because we manufacture, supply the cooking and refrigeration equipment, install and maintain, the tables, the fridges and the cooking line arrive designed for one another.',
+				'The price of a stainless-steel kitchen depends on the dimensions, the thickness of the sheet, the number of sinks, drawers and doors, and the hood and its ducting. Send us the plan or simple measurements and we prepare a quotation for your kitchen, not a general price.',
+			),
+			'supply' => array(
+				'Work tables, with or without shelves, drawers and splashback',
+				'Single and multi-bowl sinks and dishwashing tables',
+				'Exhaust hoods over the cooking line',
+				'Wall and floor cupboards, shelving and storage',
+				'Service trolleys and gastronorm pans',
+				'Complete kitchen sets for restaurants, hotels and hospitals',
+			),
+			'faq' => array(
+				array('Do you manufacture to special sizes?', 'Yes. Every piece can be made to the measurements of your kitchen, including corners, columns and narrow spaces.'),
+				array('What do you need to prepare a quotation?', 'The plan of the kitchen or its measurements, photos of the place, and the type of food you serve. If you do not have a plan, start with approximate measurements.'),
+				array('Is the work manufactured in Lebanon?', 'Yes. The stainless-steel work is manufactured in our factory in Deir El Zahrani, where Traboulsi Est. has been working since 1982.'),
+				array('Do you install and maintain what you manufacture?', 'Yes. Our team delivers, installs and maintains, in every Lebanese region.'),
+			),
+		),
+		'ar' => array(
+			'name' => 'مطابخ الستانلس ستيل',
+			'title' => 'تصنيع مطابخ ستانلس ستيل للمطاعم في لبنان: طاولات، مغاسل، شفاطات | مؤسسة طرابلسي',
+			'description' => 'تصنيع وتجهيز مطابخ المطاعم من الستانلس ستيل في لبنان منذ 1982: طاولات عمل، مغاسل، شفاطات، خزائن ورفوف حسب المقاس من مصنعنا، مع التركيب والصيانة من مؤسسة طرابلسي.',
+			'h1' => 'تصنيع مطابخ المطاعم من الستانلس ستيل في مصنعنا',
+			'lead' => 'طاولات عمل، مغاسل، شفاطات، خزائن ورفوف نقصّها ونثنيها ونلحّمها في دير الزهراني بمقاسات مطبخك، ثم يركّبها فريقنا.',
+			'text' => array(
+				'الطاولات الجاهزة تترك فراغات، والفراغ في المطبخ المحترف مساحة ضائعة وزاوية يصعب تنظيفها. لذلك نصنّع ستانلس ستيل المطبخ على المخطط: طول الحائط، مكان العمود، موقع التصريف، والارتفاع الذي يعمل عليه فريقك.',
+				'يمرّ العمل بخمس مراحل داخل مصنعنا: القصّ بالليزر بحسب الرسم، الثني والتشكيل، التجميع، تصنيع الشفاطات، ثم التشطيب، ويمكنك مشاهدتها في فيديوهاتنا. ولأننا نصنّع ونورّد معدات الطبخ والتبريد ونركّب ونصون، تصل الطاولات والبرادات وخط الطبخ مصمّمة لتعمل معاً.',
+				'سعر مطبخ الستانلس ستيل يعتمد على المقاسات، وسماكة اللوح، وعدد الأحواض والجوارير والأبواب، والشفاط ومجاري الهواء. أرسل لنا المخطط أو مقاسات بسيطة فنحضّر لك عرض سعر لمطبخك أنت، لا سعراً عاماً.',
+			),
+			'supply' => array(
+				'طاولات عمل مع رفوف أو جوارير أو ظهر حماية للحائط',
+				'مغاسل بحوض أو أكثر وطاولات لغسيل الصحون',
+				'شفاطات مطابخ فوق خط الطبخ',
+				'خزائن أرضية ومعلّقة ورفوف تخزين',
+				'عربات خدمة وأوعية غاسترونورم',
+				'مطابخ متكاملة للمطاعم والفنادق والمستشفيات',
+			),
+			'faq' => array(
+				array('هل تصنّعون بمقاسات خاصة؟', 'نعم. يمكن تصنيع كل قطعة بمقاسات مطبخك، بما فيها الزوايا والأعمدة والمساحات الضيقة.'),
+				array('ماذا تحتاجون لتحضير عرض سعر؟', 'مخطط المطبخ أو مقاساته، صور للمكان، ونوع الطعام الذي تقدّمه. إذا لم يكن لديك مخطط فابدأ بمقاسات تقريبية.'),
+				array('هل التصنيع في لبنان؟', 'نعم. أعمال الستانلس ستيل تُصنّع في مصنعنا في دير الزهراني، ومؤسسة طرابلسي تعمل منذ عام 1982.'),
+				array('هل تركّبون وتصونون ما تصنّعونه؟', 'نعم. فريقنا يسلّم ويركّب ويصون في جميع المناطق اللبنانية.'),
 			),
 		),
 	),

@@ -31,7 +31,7 @@ $db['default'] = array(
   
      'username' => 'root',
      'password' => '',
-     'database' => 'traboulsiversso',
+     'database' => 'trabouls_new2026',
     
 
     // live server: set the real username / password / database here on the server only,
